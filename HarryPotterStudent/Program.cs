@@ -1,4 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("HarryPotterStudentContext") ?? throw new InvalidOperationException("Connection string 'HarryPotterStudentContext' not found.");
+
+builder.Services.AddDbContext<HarryPotterStudentContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

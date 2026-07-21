@@ -1,0 +1,65 @@
+@model IEnumerable<HarryPotterStudent.Student>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StudentNames)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HogwartsHouse)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StudentYear)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WandWood)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WandCore)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.StudentNames)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HogwartsHouse)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.StudentYear)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.WandWood)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.WandCore)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.StudentId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.StudentId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.StudentId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
